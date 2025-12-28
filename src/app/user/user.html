@@ -1,0 +1,21 @@
+<div class="user-card">
+  <div class="avatar-circle">
+    {{ user().name.charAt(0) }}
+  </div>
+  
+  <span class="badge">Professional</span>
+  <h3 class="user-name">{{ user().name }}</h3>
+  <span class="user-handle">@{{ user().username }}</span>
+
+  <div class="contact-info">
+    <div class="info-item">
+      <span>📧</span> {{ user().email }}
+    </div>
+    <div class="info-item">
+      <span>📍</span> {{ user().address.city }}, {{ user().address.street }}
+    </div>
+    <div class="info-item">
+      <span>🏢</span> {{ user().company?.name || 'Freelancer' }}
+    </div>
+  </div>
+</div>

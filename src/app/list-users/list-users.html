@@ -1,0 +1,20 @@
+<div class="container">
+  <div class="header-section">
+    <h1>Our Community</h1>
+    <p>Discover and connect with our members worldwide</p>
+  </div>
+
+  @if (isLoading()) {
+    <div class="loader"></div>
+  } 
+  @else if (errorMessage()) {
+    <div class="status-message error">{{ errorMessage() }}</div>
+  } 
+  @else {
+    <div class="users-grid">
+      @for (item of usersList(); track item.id) {
+        <app-user [user]="item"></app-user>
+      }
+    </div>
+  }
+</div>
